@@ -8,6 +8,17 @@ module.exports = {
   ],
   theme: {
   	extend: {
+  		screens: {
+  			// Breakpoint dédié à la bascule nav desktop/mobile du site vitrine.
+  			nav: '1080px'
+  		},
+  		maxWidth: {
+  			shell: '1360px'
+  		},
+  		fontFamily: {
+  			// Pile système type "SF" utilisée par le site vitrine.
+  			sa: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', '"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif']
+  		},
   		backgroundImage: {
   			'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
   			'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))'
@@ -18,6 +29,18 @@ module.exports = {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+  			// Palette du site vitrine SYNTHI-AI (thème clair).
+  			sa: {
+  				blue: '#1556F0',
+  				cyan: '#12C7F0',
+  				ink: '#1D1D1F',
+  				muted: '#6E6E73',
+  				line: '#D2D2D7',
+  				mist: '#F5F5F7',
+  				fog: '#FBFBFD',
+  				steel: '#86868B',
+  				silver: '#A1A1A6'
+  			},
   			brand: {
   				DEFAULT: '#6b7db8',
   				light: '#8a9fd9',

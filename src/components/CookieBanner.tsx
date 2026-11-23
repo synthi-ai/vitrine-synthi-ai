@@ -12,6 +12,7 @@ interface CookiePreferences {
 
 const STORAGE_KEY = 'cookie-preferences';
 const RE_PROMPT_DAYS = 180;
+const PRIVACY_URL = 'https://synthi-ai.org/privacy/';
 
 function getStoredPreferences(): CookiePreferences | null {
   try {
@@ -28,6 +29,20 @@ function getStoredPreferences(): CookiePreferences | null {
 
 function savePreferences(prefs: Omit<CookiePreferences, 'timestamp'>) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...prefs, timestamp: Date.now() }));
+}
+
+function Toggle({ on, onClick, label }: { on: boolean; onClick: () => void; label: string }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={on}
+      aria-label={label}
+      className={`relative h-6 w-11 shrink-0 rounded-full transition-colors duration-300 ${on ? 'bg-sa-blue' : 'bg-sa-line'}`}
+    >
+      <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-all duration-300 ${on ? 'right-0.5' : 'left-0.5'}`} />
+    </button>
+  );
 }
 
 export function CookieBanner() {
@@ -80,143 +95,80 @@ export function CookieBanner() {
     closeBanner();
   };
 
+  const primaryBtn = 'rounded-full bg-sa-blue px-6 py-2.5 text-sm font-semibold text-white transition-opacity duration-300 hover:opacity-90';
+  const secondaryBtn = 'rounded-full border border-sa-line px-6 py-2.5 text-sm font-semibold text-sa-ink transition-colors duration-300 hover:border-sa-blue';
+
   return (
     <div
-      className={`fixed bottom-0 left-0 right-0 z-50 transition-transform duration-500 ${
-        show ? 'translate-y-0' : 'translate-y-full'
-      }`}
+      className={`fixed inset-x-0 bottom-0 z-50 font-sa transition-transform duration-500 ${show ? 'translate-y-0' : 'translate-y-full'}`}
     >
-      <div className="bg-[#0d0d2b]/95 backdrop-blur-xl border-t border-[#6b7db8]/20 shadow-2xl">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6">
-          {/* Main banner */}
+      <div className="border-t border-sa-line bg-white/95 shadow-2xl backdrop-blur-xl">
+        <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
           {!showCustomize && (
             <div className="flex flex-col gap-5">
               <div>
-                <h3 className="text-white font-semibold text-base mb-1">We value your privacy</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">
-                  We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic. You can choose which categories of cookies you allow.{' '}
-                  <a href="/privacy" className="text-[#6b7db8] hover:underline">Learn more</a>
+                <h3 className="mb-1 text-base font-semibold text-sa-ink">We value your privacy</h3>
+                <p className="text-sm leading-relaxed text-sa-muted">
+                  We use cookies to improve your experience, serve relevant content and analyse our traffic. Choose which categories you allow.{' '}
+                  <a href={PRIVACY_URL} target="_blank" rel="noopener" className="text-sa-blue hover:underline">Learn more</a>
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
-                <button
-                  onClick={acceptAll}
-                  className="px-6 py-2.5 bg-gradient-to-r from-[#6b7db8] to-[#8a9fd9] text-white font-semibold text-sm rounded-lg hover:shadow-lg hover:shadow-[#6b7db8]/30 transition-all duration-300"
-                >
-                  Accept All
-                </button>
-                <button
-                  onClick={rejectAll}
-                  className="px-6 py-2.5 border border-gray-600 text-white font-semibold text-sm rounded-lg hover:border-[#6b7db8] transition-colors duration-300"
-                >
-                  Reject All
-                </button>
-                <button
-                  onClick={() => setShowCustomize(true)}
-                  className="px-6 py-2.5 text-[#6b7db8] font-semibold text-sm rounded-lg hover:bg-[#6b7db8]/10 transition-colors duration-300"
-                >
-                  Customize
-                </button>
+                <button onClick={acceptAll} className={primaryBtn}>Accept all</button>
+                <button onClick={rejectAll} className={secondaryBtn}>Reject all</button>
+                <button onClick={() => setShowCustomize(true)} className="rounded-full px-6 py-2.5 text-sm font-semibold text-sa-blue transition-colors duration-300 hover:bg-sa-blue/10">Customise</button>
               </div>
             </div>
           )}
 
-          {/* Customize panel */}
           {showCustomize && (
             <div className="flex flex-col gap-5">
               <div>
-                <h3 className="text-white font-semibold text-base mb-1">Cookie Preferences</h3>
-                <p className="text-gray-400 text-sm">
-                  Manage your cookie settings. Essential cookies are always active as they are necessary for the site to function.
+                <h3 className="mb-1 text-base font-semibold text-sa-ink">Cookie preferences</h3>
+                <p className="text-sm text-sa-muted">
+                  Manage your settings. Essential cookies stay on — they are required for the site to work.
                 </p>
               </div>
 
-              <div className="space-y-3">
-                {/* Essential - always on */}
-                <div className="flex items-center justify-between py-3 border-b border-[#6b7db8]/10">
+              <div className="flex flex-col">
+                <div className="flex items-center justify-between gap-6 border-b border-sa-line py-3">
                   <div>
-                    <p className="text-white text-sm font-medium">Essential</p>
-                    <p className="text-gray-500 text-xs">Required for the site to function. Cannot be disabled.</p>
+                    <p className="text-sm font-medium text-sa-ink">Essential</p>
+                    <p className="text-xs text-sa-steel">Required for the site to function. Always on.</p>
                   </div>
-                  <div className="w-11 h-6 bg-[#6b7db8] rounded-full relative cursor-not-allowed opacity-70">
-                    <div className="absolute right-0.5 top-0.5 w-5 h-5 bg-white rounded-full" />
+                  <div className="relative h-6 w-11 shrink-0 cursor-not-allowed rounded-full bg-sa-blue opacity-60">
+                    <span className="absolute right-0.5 top-0.5 h-5 w-5 rounded-full bg-white" />
                   </div>
                 </div>
 
-                {/* Analytics */}
-                <div className="flex items-center justify-between py-3 border-b border-[#6b7db8]/10">
+                <div className="flex items-center justify-between gap-6 border-b border-sa-line py-3">
                   <div>
-                    <p className="text-white text-sm font-medium">Analytics</p>
-                    <p className="text-gray-500 text-xs">Help us understand how visitors interact with our site.</p>
+                    <p className="text-sm font-medium text-sa-ink">Analytics</p>
+                    <p className="text-xs text-sa-steel">Help us understand how visitors interact with the site.</p>
                   </div>
-                  <button
-                    onClick={() => setAnalytics(!analytics)}
-                    className={`w-11 h-6 rounded-full relative transition-colors duration-300 ${
-                      analytics ? 'bg-[#6b7db8]' : 'bg-gray-700'
-                    }`}
-                  >
-                    <div
-                      className={`absolute top-0.5 w-5 h-5 bg-white rounded-full transition-all duration-300 ${
-                        analytics ? 'right-0.5' : 'left-0.5'
-                      }`}
-                    />
-                  </button>
+                  <Toggle on={analytics} onClick={() => setAnalytics(!analytics)} label="Analytics cookies" />
                 </div>
 
-                {/* Marketing */}
-                <div className="flex items-center justify-between py-3 border-b border-[#6b7db8]/10">
+                <div className="flex items-center justify-between gap-6 border-b border-sa-line py-3">
                   <div>
-                    <p className="text-white text-sm font-medium">Marketing</p>
-                    <p className="text-gray-500 text-xs">Used to deliver relevant ads and track campaign effectiveness.</p>
+                    <p className="text-sm font-medium text-sa-ink">Marketing</p>
+                    <p className="text-xs text-sa-steel">Used to deliver relevant content and measure campaigns.</p>
                   </div>
-                  <button
-                    onClick={() => setMarketing(!marketing)}
-                    className={`w-11 h-6 rounded-full relative transition-colors duration-300 ${
-                      marketing ? 'bg-[#6b7db8]' : 'bg-gray-700'
-                    }`}
-                  >
-                    <div
-                      className={`absolute top-0.5 w-5 h-5 bg-white rounded-full transition-all duration-300 ${
-                        marketing ? 'right-0.5' : 'left-0.5'
-                      }`}
-                    />
-                  </button>
+                  <Toggle on={marketing} onClick={() => setMarketing(!marketing)} label="Marketing cookies" />
                 </div>
 
-                {/* Functional */}
-                <div className="flex items-center justify-between py-3">
+                <div className="flex items-center justify-between gap-6 py-3">
                   <div>
-                    <p className="text-white text-sm font-medium">Functional</p>
-                    <p className="text-gray-500 text-xs">Enable enhanced functionality and personalization.</p>
+                    <p className="text-sm font-medium text-sa-ink">Functional</p>
+                    <p className="text-xs text-sa-steel">Enable enhanced functionality and personalisation.</p>
                   </div>
-                  <button
-                    onClick={() => setFunctional(!functional)}
-                    className={`w-11 h-6 rounded-full relative transition-colors duration-300 ${
-                      functional ? 'bg-[#6b7db8]' : 'bg-gray-700'
-                    }`}
-                  >
-                    <div
-                      className={`absolute top-0.5 w-5 h-5 bg-white rounded-full transition-all duration-300 ${
-                        functional ? 'right-0.5' : 'left-0.5'
-                      }`}
-                    />
-                  </button>
+                  <Toggle on={functional} onClick={() => setFunctional(!functional)} label="Functional cookies" />
                 </div>
               </div>
 
               <div className="flex flex-wrap gap-3">
-                <button
-                  onClick={saveCustom}
-                  className="px-6 py-2.5 bg-gradient-to-r from-[#6b7db8] to-[#8a9fd9] text-white font-semibold text-sm rounded-lg hover:shadow-lg hover:shadow-[#6b7db8]/30 transition-all duration-300"
-                >
-                  Save Preferences
-                </button>
-                <button
-                  onClick={acceptAll}
-                  className="px-6 py-2.5 border border-gray-600 text-white font-semibold text-sm rounded-lg hover:border-[#6b7db8] transition-colors duration-300"
-                >
-                  Accept All
-                </button>
+                <button onClick={saveCustom} className={primaryBtn}>Save preferences</button>
+                <button onClick={acceptAll} className={secondaryBtn}>Accept all</button>
               </div>
             </div>
           )}

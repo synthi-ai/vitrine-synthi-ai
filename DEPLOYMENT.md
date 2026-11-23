@@ -43,7 +43,11 @@ AAAA   @   2606:50c0:8003::153
 CNAME   www   <OWNER>.github.io.
 ```
 
-> Remplacer `<OWNER>` par le propriétaire du dépôt GitHub (user ou organisation).
+> Remplacer `<OWNER>` par le compte qui **héberge actuellement** le site Pages :
+> - déploiement temporaire sur le fork → `hashirama21.github.io.`
+> - déploiement final sur l'org (après déblocage facturation) → `synthi-ai.github.io.`
+>
+> Les enregistrements apex `A`/`AAAA` sont **identiques** dans les deux cas (mêmes IP GitHub Pages) ; seul le `CNAME www` change selon le compte hôte.
 
 ### Vérification
 

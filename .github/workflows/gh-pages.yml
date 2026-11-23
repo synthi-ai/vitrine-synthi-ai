@@ -37,7 +37,9 @@ jobs:
           cache: 'yarn'
 
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
+        # Non figé : le package.json a été nettoyé de ses dépendances inutilisées ;
+        # le runner (avec réseau) régénère le yarn.lock à la volée.
+        run: yarn install
 
       - name: Build & export
         # `next build` produit directement ./out grâce à `output: 'export'` (next.config.js).

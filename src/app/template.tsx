@@ -10,8 +10,9 @@ export default function Template({
   children: React.ReactNode
 }) {
   const pathname = usePathname()
-  const authRoutes = ['/signin', '/register', '/forgot-password', '/reset-password', '/signup']
-  const hideLayout = authRoutes.includes(pathname)
+  // La home (site vitrine) et les pages d'auth embarquent leur propre chrome.
+  const standaloneRoutes = ['/', '/signin', '/register', '/forgot-password', '/reset-password', '/signup']
+  const hideLayout = standaloneRoutes.includes(pathname)
 
   if (hideLayout) {
     return <>{children}</>

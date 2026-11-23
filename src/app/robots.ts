@@ -5,11 +5,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/signin', '/signup', '/api/'],
     },
-    sitemap: [
-      'https://synthi-ai.com/sitemap.xml',
-      'https://www.synthi-ai.com/sitemap.xml',
-    ],
+    sitemap: 'https://synthi-ai.com/sitemap.xml',
+    host: 'https://synthi-ai.com',
   };
 }

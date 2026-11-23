@@ -33,3 +33,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Prototype de design source (porté dans src/) — gardé en local, non versionné
+/synthi-ai-site/

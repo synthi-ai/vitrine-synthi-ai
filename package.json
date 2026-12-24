@@ -6,7 +6,7 @@
         "dev": "next dev",
         "build": "next build",
         "start": "next start",
-        "lint": "next lint",
+        "lint": "eslint .",
         "type-check": "tsc --noEmit"
     },
     "dependencies": {
@@ -18,26 +18,31 @@
         "@radix-ui/react-toggle": "^1.1.9",
         "@radix-ui/react-tooltip": "^1.2.7",
         "appwrite": "^17.0.1",
-        "autoprefixer": "10.4.15",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
-        "eslint": "8.47.0",
-        "eslint-config-next": "13.4.15",
         "framer-motion": "^12.4.7",
         "gsap": "^3.12.7",
         "lucide-react": "^0.539.0",
-        "next": "13.4.15",
-        "postcss": "8.4.27",
-        "react": "18.2.0",
-        "react-dom": "18.2.0",
+        "next": "16.5.3",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
         "tailwind-merge": "^3.3.0",
-        "tailwindcss": "3.3.3",
-        "tailwindcss-animate": "^1.0.7",
         "three": "^0.174.0"
     },
     "devDependencies": {
         "@types/node": "22.13.8",
-        "@types/react": "19.0.10",
+        "@types/react": "^19",
+        "@types/react-dom": "^19",
+        "@types/three": "^0.174.0",
+        "autoprefixer": "^10",
+        "eslint": "^9",
+        "eslint-config-next": "16.5.3",
+        "postcss": "^8",
+        "tailwindcss": "^3.4.0",
+        "tailwindcss-animate": "^1.0.7",
         "typescript": "5.8.2"
+    },
+    "engines": {
+        "node": ">=20.9.0"
     }
 }

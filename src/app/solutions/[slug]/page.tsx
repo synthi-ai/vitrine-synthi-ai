@@ -23,10 +23,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ 
   params 
 }: { 
-  params: { slug: string } 
+  params: Promise<{ slug: string }> 
 }): Promise<Metadata> {
+  const { slug } = await params;
   try {
-    const solution = await getSolutionBySlug(params.slug, { useCache: false });
+    const solution = await getSolutionBySlug(slug, { useCache: false });
     
     if (!solution) {
       return {
@@ -59,16 +60,17 @@ export async function generateMetadata({
 export const dynamicParams = false;
 
 interface SolutionDetailPageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export default async function SolutionDetailPage({ params }: SolutionDetailPageProps) {
-  if (!params?.slug || typeof params.slug !== 'string') {
+  const { slug } = await params;
+  if (!slug || typeof slug !== 'string') {
     notFound();
   }
 
   try {
-    const solution = await getSolutionBySlug(params.slug, { useCache: true });
+    const solution = await getSolutionBySlug(slug, { useCache: true });
 
     if (!solution) {
       notFound();

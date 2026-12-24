@@ -1,5 +1,8 @@
 import { MetadataRoute } from 'next';
 
+// Required by the static export.
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://synthi-ai.com';
   const lastModified = new Date();

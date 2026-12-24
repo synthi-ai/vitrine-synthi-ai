@@ -1,0 +1,21 @@
+# SYNTHI-AI
+
+> SYNTHI-AI, Inc. is an artificial intelligence company. It researches, builds and deploys AI that sees, understands and predicts, designed from Africa for the world. It is incorporated in Delaware, USA, with its engineering and research team in Douala, Cameroon. SAAR Lab is its research arm.
+
+## Companies and products
+- [Kiliwa AI](https://kiliwa.synthi-ai.com/en): a SYNTHI-AI company. Voice and language technology for African languages: speech to text, text to speech, translation, language models and voice agents. Not related to the Kiliwa language of Baja California, Mexico.
+- [SafeRide](https://saferide.synthi-ai.com/en): an in-cabin evidence unit for taxis in Cameroon. In development, not yet in service.
+- [Farm'sToMarket](https://www.farmstomarket.io): a digital platform for agriculture.
+- [UBora AI](https://ubora-ai.synthi-ai.com): predictive modelling for resource management and crisis anticipation.
+
+## More detail
+- Kiliwa AI: https://kiliwa.synthi-ai.com/llms.txt
+- SafeRide: https://saferide.synthi-ai.com/llms.txt
+
+## Contact
+- Email: contact@synthi-ai.com
+- Phone (Douala): +237 620 207 980
+- LinkedIn: https://www.linkedin.com/company/synthi-ai/
+- YouTube: https://www.youtube.com/@SYNTHIAI-y2o
+- Instagram: https://www.instagram.com/synthiai4/
+- TikTok: https://www.tiktok.com/@synthi_ai

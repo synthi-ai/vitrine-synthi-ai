@@ -98,7 +98,9 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              "name": "SYNTHI-AI, Inc.",
+              // Same @id on kiliwa.synthi-ai.com and saferide.synthi-ai.com, so engines merge the descriptions.
+              "@id": "https://synthi-ai.com/#organization",
+              "name": "SYNTHI-AI",
               "legalName": "SYNTHI-AI, Inc.",
               "description": "SYNTHI-AI, Inc. is an artificial intelligence company — home of SAAR Lab — researching, building and deploying AI that sees, understands and predicts.",
               "url": "https://synthi-ai.com",
@@ -129,8 +131,20 @@ export default function RootLayout({
                 "contactType": "customer support"
               },
               "email": "contact@synthi-ai.com",
+              "subOrganization": {
+                "@type": "Organization",
+                "@id": "https://kiliwa.synthi-ai.com/#organization",
+                "name": "Kiliwa AI",
+                "url": "https://kiliwa.synthi-ai.com"
+              },
+              "owns": {
+                "@type": "Product",
+                "@id": "https://saferide.synthi-ai.com/#product",
+                "name": "SafeRide",
+                "url": "https://saferide.synthi-ai.com"
+              },
               "sameAs": [
-                "https://www.linkedin.com/company/synthi-ai/posts/?feedView=all",
+                "https://www.linkedin.com/company/synthi-ai/",
                 "https://www.youtube.com/@SYNTHIAI-y2o",
                 "https://www.instagram.com/synthiai4/",
                 "https://www.tiktok.com/@synthi_ai"
@@ -148,10 +162,7 @@ export default function RootLayout({
               "url": "https://synthi-ai.com",
               "description": SITE_DESCRIPTION,
               "inLanguage": "en",
-              "publisher": {
-                "@type": "Organization",
-                "name": "SYNTHI-AI, Inc."
-              }
+              "publisher": { "@id": "https://synthi-ai.com/#organization" }
             })
           }}
         />

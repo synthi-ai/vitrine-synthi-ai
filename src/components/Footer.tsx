@@ -1,16 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useNewsletter } from '@/hooks/use-newsletter';
 
 const Footer: React.FC = () => {
-  const [email, setEmail] = useState('');
-
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setEmail('');
-  };
+  const { status, subscribe } = useNewsletter('en');
 
   const openCookieSettings = () => {
     window.dispatchEvent(new CustomEvent('open-cookie-settings'));
@@ -30,23 +26,33 @@ const Footer: React.FC = () => {
           </div>
 
           <div className="flex-1 max-w-md w-full">
-            <form onSubmit={handleNewsletterSubmit} className="flex gap-3">
+            <form onSubmit={subscribe} className="flex gap-3">
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
               <input
+                name="email"
+                maxLength={200}
+                aria-label="Your e-mail"
                 type="email"
                 placeholder="Your e-mail"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
                 required
                 className="flex-1 bg-gray-900/50 border border-[#6b7db8]/20 rounded-xl px-5 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#6b7db8]/50 transition-colors duration-300"
               />
 
               <button
                 type="submit"
+                disabled={status === 'sending'}
                 className="px-8 py-4 bg-gradient-to-r from-[#6b7db8] to-[#8a9fd9] text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-[#6b7db8]/30 transition-all duration-300 hover:scale-105"
               >
                 Subscribe
               </button>
             </form>
+
+            {status === 'sent' && <p role="status" className="mt-3 text-sm text-[#b3c0de]">Thank you. Your request has been sent.</p>}
+            {status === 'failed' && (
+              <p role="alert" className="mt-3 text-sm text-white">
+                Your address was not sent. Please write to us: <a href="mailto:contact@synthi-ai.com?subject=Newsletter" className="underline">contact@synthi-ai.com</a>
+              </p>
+            )}
 
             <p className="text-gray-500 text-xs mt-3">
               By submitting this form, you consent to receiving our newsletter and allowing us to store your email address.

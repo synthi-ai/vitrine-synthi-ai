@@ -125,6 +125,7 @@ export default function RootLayout({
                   "addressCountry": "CM"
                 }
               ],
+              "areaServed": [{ "@type": "Continent", "name": "Africa" }, "Worldwide"],
               "contactPoint": {
                 "@type": "ContactPoint",
                 "email": "contact@synthi-ai.com",

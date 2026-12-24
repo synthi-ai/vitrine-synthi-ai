@@ -175,7 +175,7 @@ const categories: CategorySection[] = [
         id: "heaven",
         title: "Heaven",
         description:
-          "A bilingual marketplace for verified furnished rentals across Cameroon, for short or long stays: apartments, studios, rooms, villas and chalets. Formerly KamerHeaven.",
+          "A bilingual marketplace for verified furnished rentals for short or long stays, starting in Cameroon and designed for Africa and beyond: apartments, studios, rooms, villas and chalets. Formerly KamerHeaven.",
         image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&h=400&fit=crop",
         href: "https://heavenbnb.co",
       },

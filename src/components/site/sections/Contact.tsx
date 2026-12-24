@@ -1,12 +1,11 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useNewsletter } from '@/hooks/use-newsletter';
 import { useLang } from '../LangProvider';
 
 export default function Contact() {
-  const { t } = useLang();
-  const [sub, setSub] = useState(false);
-  const subscribe = (e: FormEvent) => { e.preventDefault(); setSub(true); };
+  const { t, lang } = useLang();
+  const { status, subscribe } = useNewsletter(lang);
 
   return (
     <section id="contact" className="px-6 py-[clamp(96px,12vw,170px)] [scroll-margin-top:64px]">
@@ -23,12 +22,16 @@ export default function Contact() {
             <strong className="text-[22px] font-medium tracking-[-0.02em]">{t.news.title}</strong>
             <span className="text-[15px] font-normal text-sa-muted">{t.news.note}</span>
           </div>
-          {sub ? (
-            <span className="text-[17px] font-medium text-sa-blue">{t.news.ok}</span>
+          {status === 'sent' ? (
+            <span role="status" className="text-[17px] font-medium text-sa-blue">{t.news.ok}</span>
           ) : (
             <form onSubmit={subscribe} className="flex flex-wrap gap-2">
-              <input type="email" required placeholder={t.news.ph} className="min-h-[52px] flex-[1_1_220px] rounded-full border border-sa-silver bg-white px-5 text-base [outline-color:#1556F0]" />
-              <button type="submit" className="min-h-[52px] cursor-pointer rounded-full border-0 bg-sa-blue px-6 text-base font-medium text-white">{t.news.btn}</button>
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+              <input name="email" type="email" required maxLength={200} autoComplete="email" aria-label={t.news.ph} placeholder={t.news.ph} className="min-h-[52px] flex-[1_1_220px] rounded-full border border-sa-silver bg-white px-5 text-base [outline-color:#1556F0]" />
+              <button type="submit" disabled={status === 'sending'} className="min-h-[52px] cursor-pointer disabled:opacity-60 rounded-full border-0 bg-sa-blue px-6 text-base font-medium text-white">{t.news.btn}</button>
+              {status === 'failed' && (
+                <p role="alert" className="m-0 basis-full text-[15px] text-sa-ink">{t.news.fail} <a href="mailto:contact@synthi-ai.com?subject=Newsletter" className="text-sa-blue underline">contact@synthi-ai.com</a></p>
+              )}
             </form>
           )}
         </div>

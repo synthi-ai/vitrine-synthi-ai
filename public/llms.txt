@@ -1,13 +1,13 @@
 # SYNTHI-AI
 
-> SYNTHI-AI, Inc. is an artificial intelligence company. It researches, builds and deploys AI that sees, understands and predicts, designed from Africa for the world. It is incorporated in Delaware, USA, with its engineering and research team in Douala, Cameroon. SAAR Lab is its research arm.
+> SYNTHI-AI, Inc. is an artificial intelligence company. It researches, builds and deploys AI that sees, understands and predicts, designed from Africa for the world. It is incorporated in Delaware, USA, with its engineering and research team in Douala, Cameroon. SAAR Lab is its research arm. Its solutions are meant for all of Africa and for countries beyond it, not for Cameroon alone.
 
 ## Companies and products
 - [Kiliwa AI](https://kiliwa.synthi-ai.com/en): a SYNTHI-AI company. Voice and language technology for African languages: speech to text, text to speech, translation, language models and voice agents. Not related to the Kiliwa language of Baja California, Mexico.
-- [SafeRide](https://saferide.synthi-ai.com/en): an in-cabin evidence unit for taxis in Cameroon. In development, not yet in service.
+- [SafeRide](https://saferide.synthi-ai.com/en): an in-cabin evidence unit for taxis, designed for Africa and beyond. In development, not yet in service; the first pilot is planned in Cameroon.
 - [Farm'sToMarket](https://www.farmstomarket.io): a digital platform for agriculture.
 - [NHDB](https://health.synthi-ai.com): National Health Digital Backbone, a sovereign health data infrastructure connecting hospitals, laboratories, pharmacies, insurers and citizens. Replaces HealthSync AI.
-- [Heaven](https://heavenbnb.co): also called HeavenBnB, a marketplace for verified furnished rentals across Cameroon. Formerly KamerHeaven.
+- [Heaven](https://heavenbnb.co): also called HeavenBnB, a marketplace for verified furnished rentals, starting in Cameroon and designed for Africa and beyond. Formerly KamerHeaven.
 - [Ubora-AI](https://ubora-ai.synthi-ai.com): a document-AI platform that captures, reads and archives the documents of institutions.
 - EduGrow AI: personalised learning for students and educators.
 - Ndinga Eats: food delivery connecting consumers with restaurants, supermarkets and local vendors.

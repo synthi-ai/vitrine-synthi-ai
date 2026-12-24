@@ -143,6 +143,12 @@ export default function RootLayout({
                 "name": "SafeRide",
                 "url": "https://saferide.synthi-ai.com"
               },
+              "brand": [
+                { "@type": "Brand", "name": "Farm'sToMarket", "url": "https://www.farmstomarket.io" },
+                { "@type": "Brand", "name": "NHDB", "alternateName": "National Health Digital Backbone", "url": "https://health.synthi-ai.com" },
+                { "@type": "Brand", "name": "Heaven", "alternateName": "HeavenBnB", "url": "https://heavenbnb.co" },
+                { "@type": "Brand", "name": "Ubora-AI", "url": "https://ubora-ai.synthi-ai.com" }
+              ],
               "sameAs": [
                 "https://www.linkedin.com/company/synthi-ai/",
                 "https://www.youtube.com/@SYNTHIAI-y2o",

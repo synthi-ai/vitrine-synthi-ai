@@ -89,14 +89,6 @@ const categories: CategorySection[] = [
     label: "Food & Logistics",
     items: [
       {
-        id: "ndinga-eats",
-        title: "Ndinga Eats",
-        description:
-          "A revolutionary food delivery platform connecting urban consumers with restaurants, supermarkets, and local vendors, offering geolocated delivery, flexible payments, and a digital infrastructure for inclusive economic growth in Africa.",
-        image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&h=400&fit=crop",
-        href: "/solutions/ndinga-eats",
-      },
-      {
         id: "supply-chain",
         title: "AI Supply Chain Optimization",
         description:
@@ -117,6 +109,13 @@ const categories: CategorySection[] = [
           "AI-driven pricing algorithms, demand prediction, and vendor matching systems. Dynamic pricing models that adapt to market conditions, seasonality, and consumer behavior for optimal marketplace efficiency.",
         image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
       },
+      {
+        id: "ndinga-eats",
+        title: "Ndinga Eats",
+        description:
+          "A revolutionary food delivery platform connecting urban consumers with restaurants, supermarkets, and local vendors, offering geolocated delivery, flexible payments, and a digital infrastructure for inclusive economic growth in Africa.",
+        image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&h=400&fit=crop",
+      },
     ],
   },
   {
@@ -125,9 +124,9 @@ const categories: CategorySection[] = [
     items: [
       {
         id: "ubora-ai",
-        title: "UBora AI",
+        title: "Ubora-AI",
         description:
-          "An AI-driven platform optimizing resource management and decision-making in critical sectors like health and environment, leveraging advanced data analytics for predictive modeling and crisis anticipation.",
+          "A document-AI platform for institutions. It captures every document, reads it, archives it with evidential value and writes its data to the databases they choose, with a sovereign on-premise language model.",
         image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=400&fit=crop",
         href: "https://ubora-ai.synthi-ai.com",
       },
@@ -173,12 +172,12 @@ const categories: CategorySection[] = [
     label: "Digital Transformation",
     items: [
       {
-        id: "kamerheaven",
-        title: "KamerHeaven",
+        id: "heaven",
+        title: "Heaven",
         description:
-          "A technology ecosystem accelerating digitalization in Africa, providing localized, innovative solutions to enhance access to services in agriculture, health, and education, tailored to regional needs.",
-        image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&h=400&fit=crop",
-        href: "https://heaven.synthi-ai.com",
+          "A bilingual marketplace for verified furnished rentals across Cameroon, for short or long stays: apartments, studios, rooms, villas and chalets. Formerly KamerHeaven.",
+        image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&h=400&fit=crop",
+        href: "https://heavenbnb.co",
       },
       {
         id: "cloud-solutions",
@@ -208,12 +207,12 @@ const categories: CategorySection[] = [
     label: "Health & MedTech",
     items: [
       {
-        id: "healthsync-ai",
-        title: "HealthSync AI",
+        id: "nhdb",
+        title: "NHDB",
         description:
-          "An AI-powered medical solution enhancing healthcare delivery through predictive diagnostics, patient monitoring, and personalized treatment plans, integrating IoT and real-time analytics for improved health outcomes.",
+          "National Health Digital Backbone: a sovereign national health infrastructure built on Hyperledger Fabric, connecting hospitals, laboratories, pharmacies, insurers and citizens around one health record.",
         image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&h=400&fit=crop",
-        href: "/solutions/healthsync-ai",
+        href: "https://health.synthi-ai.com",
       },
       {
         id: "medical-imaging",
@@ -255,7 +254,6 @@ const categories: CategorySection[] = [
         description:
           "An innovative educational platform leveraging AI to democratize learning, offering personalized curriculums, real-time performance analytics, and accessible digital tools for students and educators.",
         image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&h=400&fit=crop",
-        href: "/solutions/edugrow-ai",
       },
       {
         id: "ai-academy",

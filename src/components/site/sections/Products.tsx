@@ -36,8 +36,10 @@ export default function Products() {
         <div data-reveal="1" className="flex flex-col gap-2">
           <span className="px-1 pb-2 text-sm font-semibold text-sa-muted">{t.prod.more}</span>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,520px),1fr))] gap-x-14 border-t border-sa-line">
-            {products.map((p, i) => (
-              <a key={i} href={p.url} target="_blank" rel="noopener" className="grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-5 border-b border-sa-line px-1 py-[22px] text-sa-ink transition-colors hover:bg-sa-fog">
+            {products.map((p, i) => {
+              const Row = p.url ? 'a' : 'div';
+              return (
+              <Row key={i} {...(p.url && { href: p.url, target: '_blank', rel: 'noopener' })} className={`grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-5 border-b border-sa-line px-1 py-[22px] text-sa-ink${p.url ? ' transition-colors hover:bg-sa-fog' : ''}`}>
                 <span className="relative h-16 w-16 overflow-hidden rounded-2xl bg-black">
                   <canvas data-art={p.art} aria-hidden="true" className="absolute inset-0 h-full w-full max-w-none" />
                 </span>
@@ -48,9 +50,10 @@ export default function Products() {
                   </span>
                   <span className="text-[15px] leading-[1.45] text-sa-muted">{p.d}</span>
                 </span>
-                <span className="whitespace-nowrap text-[17px] text-sa-blue">{t.prod.visit} ›</span>
-              </a>
-            ))}
+                {p.url && <span className="whitespace-nowrap text-[17px] text-sa-blue">{t.prod.visit} ›</span>}
+              </Row>
+              );
+            })}
           </div>
         </div>
       </div>

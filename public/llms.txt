@@ -6,7 +6,11 @@
 - [Kiliwa AI](https://kiliwa.synthi-ai.com/en): a SYNTHI-AI company. Voice and language technology for African languages: speech to text, text to speech, translation, language models and voice agents. Not related to the Kiliwa language of Baja California, Mexico.
 - [SafeRide](https://saferide.synthi-ai.com/en): an in-cabin evidence unit for taxis in Cameroon. In development, not yet in service.
 - [Farm'sToMarket](https://www.farmstomarket.io): a digital platform for agriculture.
-- [UBora AI](https://ubora-ai.synthi-ai.com): predictive modelling for resource management and crisis anticipation.
+- [NHDB](https://health.synthi-ai.com): National Health Digital Backbone, a sovereign health data infrastructure connecting hospitals, laboratories, pharmacies, insurers and citizens. Replaces HealthSync AI.
+- [Heaven](https://heavenbnb.co): also called HeavenBnB, a marketplace for verified furnished rentals across Cameroon. Formerly KamerHeaven.
+- [Ubora-AI](https://ubora-ai.synthi-ai.com): a document-AI platform that captures, reads and archives the documents of institutions.
+- EduGrow AI: personalised learning for students and educators.
+- Ndinga Eats: food delivery connecting consumers with restaurants, supermarkets and local vendors.
 
 ## More detail
 - Kiliwa AI: https://kiliwa.synthi-ai.com/llms.txt
